@@ -55,15 +55,13 @@ Decisions and scores: `results/ai_runs/decisions.json` (H10, H13) and `results/e
 **Asking the model again.** The notebooks repeat every run if the model is still offered. The provider does not
 guarantee identical answers at temperature 0 and may retire the model, so new answers may differ from the recorded ones.
 
-**Rescoring the recorded answers (no key, exact).** `tools/llm_replay.py` feeds the recorded answers back to the
-frozen code in place of the API, after checking that each recorded prompt equals the prompt the code builds now. It
-must reproduce the published results exactly:
+**Published figures.** A new run can be compared with the recorded results below. No script that rescores the
+recorded answers without a key is included.
 
-| Run | Must reproduce |
+| Run | Recorded result |
 |---|---|
 | H10 | F1 0.156 (precision 0.667, recall 0.089); 59 entries kept, 85 dropped |
 | H13 | 821 reworded sentences, 455 kept (55.4%) |
 | Rerun arm A | F1 0.760; 614 kept, 0 dropped |
 | Rerun arm B | F1 0.786; 569 kept, 5 dropped |
 
-`tools/llm_replay.py` is added after this file; its result goes to `results/exploratory/llm_replay.json` and `.md`.
