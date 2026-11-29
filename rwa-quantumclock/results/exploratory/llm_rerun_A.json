@@ -1,0 +1,71 @@
+{
+ "arm": "A",
+ "answer_limit": 8000,
+ "prompt": "frozen",
+ "model": "model-sha256:7d811269d13fd7df0fd2cb573cbd1b11679a1ae347c179b3daf22b12408604c4",
+ "answers": 100,
+ "unreadable_answers": 0,
+ "entries_kept": 614,
+ "entries_dropped": 0,
+ "invented_citations": 2,
+ "scores": {
+  "all_per_token": {
+   "tp": 338,
+   "fp": 168,
+   "fn": 46,
+   "precision": 0.668,
+   "recall": 0.88,
+   "f1": 0.76
+  },
+  "all_per_code": {
+   "tp": 98,
+   "fp": 50,
+   "fn": 13,
+   "precision": 0.662,
+   "recall": 0.883,
+   "f1": 0.757
+  },
+  "bytecode_per_token": {
+   "tp": 264,
+   "fp": 111,
+   "fn": 1,
+   "precision": 0.704,
+   "recall": 0.996,
+   "f1": 0.825
+  },
+  "bytecode_per_code": {
+   "tp": 81,
+   "fp": 35,
+   "fn": 1,
+   "precision": 0.698,
+   "recall": 0.988,
+   "f1": 0.818
+  },
+  "hand_per_token": {
+   "tp": 74,
+   "fp": 57,
+   "fn": 45,
+   "precision": 0.565,
+   "recall": 0.622,
+   "f1": 0.592
+  },
+  "hand_per_code": {
+   "tp": 17,
+   "fp": 15,
+   "fn": 12,
+   "precision": 0.531,
+   "recall": 0.586,
+   "f1": 0.557
+  }
+ },
+ "runtime_s": 2707.0,
+ "env": {
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "utc": "2026-11-28T17:19:44Z"
+ },
+ "src_kb_unchanged": true,
+ "git_lines_changed_src_kb": 0
+}
