@@ -5,8 +5,8 @@
 
 Companion code, data and results for the manuscript *"QAMP: an auditable knowledge-based expert system for planning
 post-quantum key migration in regulated tokenised-asset platforms"* (Fahd Saifuddin), prepared for *Expert Systems
-with Applications*. It builds on `../rwa-threatlab` (threat model, model checker, census of 25 tokenised-asset
-contracts) and uses the same census classification.
+with Applications*. It builds on `../rwa-threatlab`, the code of an earlier paper in the same research line, and reuses
+part of it (see [Dependency on rwa-threatlab](#dependency-on-rwa-threatlab)).
 
 - **The whole experiment at a glance, with diagrams:** [docs/EXPERIMENT.md](docs/EXPERIMENT.md)
 - **A dated page for every step (what was done, checks, what went wrong):** [docs/steps/](docs/steps/README.md)
@@ -87,6 +87,47 @@ python tools/loss_sensitivity.py --quick # quick test of the exploratory sensiti
 
 The held-out run was made once, after the code was frozen; see [docs/RUNBOOK.md](docs/RUNBOOK.md). A later run in a
 fresh Colab environment (2026-11-28, `notebooks/runs/`) reproduced the main QAMP and ASAP figures exactly.
+
+## Dependency on rwa-threatlab
+
+`rwa-threatlab/` (beside this folder) is the code of an earlier paper in the same research line: *Security Engineering
+of Runtime-Enforced Compliance for Tokenised Real-World Assets: Threat Model, Model Checking and Pre-Registered
+Evaluation on Real Data*, under review at *Computers & Security*. The dependency is intentional.
+
+**What QAMP reuses**
+
+| Reused from rwa-threatlab | Where QAMP uses it |
+|---|---|
+| `census.controller_type()` in `src/rwa_threatlab/exploratory/census.py`: classifies a controller (EOA, Safe, time-lock, contract) | `src/qamp/data.py`, when the data are loaded |
+| The 25-token census list `docs/data/exploratory/census_tokens.txt` | the first 25 tokens of the sample (`tools/build_sample.py`, `data/sample_tokens.txt`) |
+| Census results, notes and the architecture document in `docs/` | cited as sources by five rules in `kb/30_exposure.yaml` |
+
+Everything else is QAMP's own: the knowledge base and inference trace, the decision-window planning model and
+mixed-integer planner, the bridge guard, the explanation facility and its checks, the 100-token dataset, the labels and
+the pre-registered evaluation.
+
+**Pinned version.** Both folders live in this one repository, so a commit fixes both. `rwa-threatlab/` is identical to
+the earlier paper's tag `v1.9-cs-submission` (commit `2003e5f`) and was not changed for QAMP; the held-out run used the
+frozen tag `quantumclock-v1.0-frozen` (commit `cb1c560`), which contains that same version.
+
+| File | SHA-256 |
+|---|---|
+| `rwa-threatlab/src/rwa_threatlab/exploratory/census.py` | `e0232ffaf718e68f5db2f0beb469b110c16e69439e74918ca92291aae684e057` |
+| `rwa-threatlab/docs/data/exploratory/census_tokens.txt` | `dbacd0d498394c0b8eb3fffc6addea6e67959349c6ad462ba116103d9153ceb9` |
+
+**Installation**
+
+```bash
+git clone https://github.com/FahdSaif/RWA-Asset-tokenization.git
+cd RWA-Asset-tokenization
+git checkout quantumclock-v1.0-frozen     # optional: the exact code of the held-out run
+cd rwa-quantumclock
+python -m pip install -e ".[dev]"
+python -m pytest -q                       # expect: 46 passed
+```
+
+Clone the whole repository, not this folder alone: QAMP finds `rwa-threatlab/` by its place beside this folder, and
+nothing needs to be installed separately. Without it the data cannot be loaded and 13 of the 46 tests fail or cannot run.
 
 ## Two kinds of checks, kept separate (as in rwa-threatlab)
 
