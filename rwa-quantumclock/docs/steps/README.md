@@ -18,6 +18,7 @@ The overall flow is in [../EXPERIMENT.md](../EXPERIMENT.md).
 | 9 | [Manuscript for Expert Systems with Applications](09_manuscript.md) | 2026-11-28 | `quantumclock-v1.0-eswa` (on submission) | in progress |
 | 10 | [Checks after the held-out run (not pre-registered)](10_post_hoc_checks.md) | 2026-11-28 | – | done |
 | 11 | [Stronger baselines and calendar robustness (post-registration)](11_baselines_calendars.md) | 2026-11-28 | – | done |
+| 12 | [Labels, the language-model test and the explanation checks (post-registration)](12_labels_llm_explanations.md) | 2026-11-29 | – | done |
 
 Earlier development (prototype on the 25-token census, development seeds only): tags `quantumclock-v0.1.1` and
 `quantumclock-v0.2.1`.
