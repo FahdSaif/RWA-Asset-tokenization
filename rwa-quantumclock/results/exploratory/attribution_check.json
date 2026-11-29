@@ -1,0 +1,213 @@
+{
+ "frozen_plan": {
+  "frozen": {
+   "sentences": 781,
+   "citation_validity": 1.0,
+   "faithfulness": 1.0,
+   "attribution_failures": 75,
+   "examples": [
+    "It is deprecated after 2030-12-31 [R:NIST8547-DEPRECATE]."
+   ]
+  },
+  "corrected": {
+   "sentences": 899,
+   "citation_validity": 1.0,
+   "faithfulness": 1.0,
+   "attribution_failures": 0,
+   "examples": []
+  }
+ },
+ "scenarios": {
+  "S0": {
+   "label": "Frozen knowledge base",
+   "frozen": {
+    "sentences": 781,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 75,
+    "examples": [
+     "It is deprecated after 2030-12-31 [R:NIST8547-DEPRECATE]."
+    ]
+   },
+   "corrected": {
+    "sentences": 899,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 0,
+    "examples": []
+   }
+  },
+  "S1": {
+   "label": "Hard deadline 2030 for compliance-critical keys",
+   "frozen": {
+    "sentences": 824,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 75,
+    "examples": [
+     "It is deprecated after 2030-12-31 [R:NIST8547-DEPRECATE]."
+    ]
+   },
+   "corrected": {
+    "sentences": 942,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 0,
+    "examples": []
+   }
+  },
+  "S2": {
+   "label": "Hard deadline 2032 for compliance-critical keys",
+   "frozen": {
+    "sentences": 824,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 118,
+    "examples": [
+     "It is deprecated after 2030-12-31 [R:NIST8547-DEPRECATE].",
+     "The algorithm secp256k1-ecdsa is disallowed after 2032-12-31 under NIST IR 8547 [R:SCN-S2-CRITICAL-2032]."
+    ]
+   },
+   "corrected": {
+    "sentences": 942,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 0,
+    "examples": []
+   }
+  },
+  "S3": {
+   "label": "Hard deadline 2030 for all quantum-vulnerable keys",
+   "frozen": {
+    "sentences": 856,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 75,
+    "examples": [
+     "It is deprecated after 2030-12-31 [R:NIST8547-DEPRECATE]."
+    ]
+   },
+   "corrected": {
+    "sentences": 974,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 0,
+    "examples": []
+   }
+  },
+  "S4a": {
+   "label": "Jurisdictions: EU only",
+   "frozen": {
+    "sentences": 724,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 75,
+    "examples": [
+     "It is deprecated after 2030-12-31 [R:NIST8547-DEPRECATE]."
+    ]
+   },
+   "corrected": {
+    "sentences": 842,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 0,
+    "examples": []
+   }
+  },
+  "S4b": {
+   "label": "Jurisdictions: US only",
+   "frozen": {
+    "sentences": 724,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 75,
+    "examples": [
+     "It is deprecated after 2030-12-31 [R:NIST8547-DEPRECATE]."
+    ]
+   },
+   "corrected": {
+    "sentences": 842,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 0,
+    "examples": []
+   }
+  },
+  "S4c": {
+   "label": "No retention rules",
+   "frozen": {
+    "sentences": 610,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 75,
+    "examples": [
+     "It is deprecated after 2030-12-31 [R:NIST8547-DEPRECATE]."
+    ]
+   },
+   "corrected": {
+    "sentences": 728,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 0,
+    "examples": []
+   }
+  },
+  "S5": {
+   "label": "EU retention 10 years",
+   "frozen": {
+    "sentences": 838,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 75,
+    "examples": [
+     "It is deprecated after 2030-12-31 [R:NIST8547-DEPRECATE]."
+    ]
+   },
+   "corrected": {
+    "sentences": 956,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 0,
+    "examples": []
+   }
+  },
+  "S6": {
+   "label": "S3 with capacity 1 per issuer",
+   "frozen": {
+    "sentences": 856,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 75,
+    "examples": [
+     "It is deprecated after 2030-12-31 [R:NIST8547-DEPRECATE]."
+    ]
+   },
+   "corrected": {
+    "sentences": 974,
+    "citation_validity": 1.0,
+    "faithfulness": 1.0,
+    "attribution_failures": 0,
+    "examples": []
+   }
+  }
+ },
+ "negative_N5": {
+  "wrong_sentences": 75,
+  "rejected_by_attribution_check": 75
+ },
+ "meta": {
+  "post_registration": true,
+  "plan": "docs/ATTRIBUTION_FIX_PLAN.md",
+  "runtime_s": 24.7,
+  "env": {
+   "python": "3.13.18",
+   "numpy": "2.4.6",
+   "scipy": "1.16.3",
+   "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+   "utc": "2026-11-29T02:49:12Z"
+  },
+  "frozen_writer_sha256": "b1e82aee6cace5553d03642a680747fafafdf09f1f6c3965ff216daa1d035698",
+  "src_kb_unchanged": true,
+  "git_lines_changed_src_kb": 0
+ }
+}
