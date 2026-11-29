@@ -64,7 +64,7 @@ flowchart TD
 
 Each box is a milestone. Green: worked as planned. Red: failed or was refuted. Amber: a fix made in the open after
 a failure. Grey: still to come. Details for each step: [1](steps/01_sample.md), [2](steps/02_collection.md),
-[3](steps/03_facts.md), [4](steps/04_dev_real.md), [5](steps/05_q1b.md), [6](steps/06_rq1.md), [7](steps/07_held_out.md), [8](steps/08_ai_runs.md), [9](steps/09_manuscript.md), [10](steps/10_post_hoc_checks.md), [11](steps/11_baselines_calendars.md), [12](steps/12_labels_llm_explanations.md). Background on Safe multisig wallets:
+[3](steps/03_facts.md), [4](steps/04_dev_real.md), [5](steps/05_q1b.md), [6](steps/06_rq1.md), [7](steps/07_held_out.md), [8](steps/08_ai_runs.md), [9](steps/09_manuscript.md), [10](steps/10_post_hoc_checks.md), [11](steps/11_baselines_calendars.md), [12](steps/12_labels_llm_explanations.md), [13](steps/13_dependency_attribution.md). Background on Safe multisig wallets:
 [SAFE.md](SAFE.md).
 
 ```mermaid
@@ -123,6 +123,9 @@ flowchart TD
     L12a["Frozen H10 measured the answer limit:<br/>with 8,000 tokens the model matched the rules (0.76-0.79)"]:::bad
     L12b["Bytecode check failed as an instrument;<br/>40-row human check not done"]:::bad
     X12["Claims narrowed: H10 kept as run,<br/>H12 read as values and dates traced"]:::fix
+    P13["Step 13 · rwa-threatlab dependency documented;<br/>attribution fix planned first"]:::ok
+    L13["Frozen writer: no source for deprecation dates;<br/>G7 deadlines credited to NIST in S2 (43)"]:::bad
+    X13["Corrected writer outside src/:<br/>0 attribution failures, 4 regression tests"]:::fix
     F3["Next · author details, own papers,<br/>submission"]:::todo
 
     P1 --> R0 --> S1
@@ -153,7 +156,8 @@ flowchart TD
     P12 --> O12b
     P12 --> L12a --> X12
     P12 --> L12b
-    O12a & O12b & X12 & L12b --> F3
+    O12a & O12b & X12 & L12b --> P13
+    P13 --> L13 --> X13 --> F3
     O5 --> E5
     R5 --> K5
 ```
