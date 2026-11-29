@@ -64,7 +64,7 @@ flowchart TD
 
 Each box is a milestone. Green: worked as planned. Red: failed or was refuted. Amber: a fix made in the open after
 a failure. Grey: still to come. Details for each step: [1](steps/01_sample.md), [2](steps/02_collection.md),
-[3](steps/03_facts.md), [4](steps/04_dev_real.md), [5](steps/05_q1b.md), [6](steps/06_rq1.md), [7](steps/07_held_out.md), [8](steps/08_ai_runs.md), [9](steps/09_manuscript.md), [10](steps/10_post_hoc_checks.md), [11](steps/11_baselines_calendars.md). Background on Safe multisig wallets:
+[3](steps/03_facts.md), [4](steps/04_dev_real.md), [5](steps/05_q1b.md), [6](steps/06_rq1.md), [7](steps/07_held_out.md), [8](steps/08_ai_runs.md), [9](steps/09_manuscript.md), [10](steps/10_post_hoc_checks.md), [11](steps/11_baselines_calendars.md), [12](steps/12_labels_llm_explanations.md). Background on Safe multisig wallets:
 [SAFE.md](SAFE.md).
 
 ```mermaid
@@ -117,6 +117,12 @@ flowchart TD
     L11a["Window value rests on assumed annual calendars;<br/>wrong calendars erode the lead over greedy"]:::bad
     L11b["Rule fails once (8-quarter calendars vs B3);<br/>tight setting kept 3 issuers above capacity 1"]:::bad
     X11["Pre-registration clarification C4<br/>H11 kept for the setting as run"]:::fix
+    P12["Step 12 · Labels, language model, explanation checks<br/>three plans committed first"]:::ok
+    O12a["Hand labels did not favour the rules<br/>(F1 0.83 bytecode vs 0.53 hand)"]:::ok
+    O12b["Strict check rejects every tested error;<br/>frozen checks miss meaning errors"]:::ok
+    L12a["Frozen H10 measured the answer limit:<br/>with 8,000 tokens the model matched the rules (0.76-0.79)"]:::bad
+    L12b["Bytecode check failed as an instrument;<br/>40-row human check not done"]:::bad
+    X12["Claims narrowed: H10 kept as run,<br/>H12 read as values and dates traced"]:::fix
     F3["Next · author details, own papers,<br/>submission"]:::todo
 
     P1 --> R0 --> S1
@@ -142,7 +148,12 @@ flowchart TD
     P11 --> O11b
     P11 --> L11a
     P11 --> L11b --> X11
-    O11a & O11b & L11a & X11 --> F3
+    O11a & O11b & L11a & X11 --> P12
+    P12 --> O12a
+    P12 --> O12b
+    P12 --> L12a --> X12
+    P12 --> L12b
+    O12a & O12b & X12 & L12b --> F3
     O5 --> E5
     R5 --> K5
 ```
