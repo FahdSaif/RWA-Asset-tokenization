@@ -28,9 +28,12 @@ With these changes, each pass is **192 rows** (32 codes × 6 surfaces) instead o
    `0` gives a reason (`data/labels_A.csv`). The assistant had not run QAMP's discovery on these surfaces before
    labelling, but it did write QAMP's discovery rules, so the labels are **not independent of the system**. This is
    reported as a limitation. There is one pass only, so there is no agreement score between two labellers.
-5. **Human check (optional, recommended).** `data/labels_check_blank.csv` holds 40 rows drawn at random (seed
-   20261127) from the 192, without answers. The author fills them in from the source, without opening
-   `labels_A.csv`; agreement with the AI labels is then reported as Cohen's kappa on those 40 rows.
+5. **Human check (planned, not done).** `data/labels_check_blank.csv` holds 40 rows drawn at random (seed
+   20261127) from the 192, without answers, to be filled in from the source without opening `labels_A.csv` and
+   compared with the AI labels. As of 2026-11-29 neither the author nor an independent reviewer has done it, so the
+   192 hand labels have not been checked by a person. The sheet is unchanged and can still be used. The discovery
+   scores are reported separately for these hand labels and for the mechanically decided bytecode labels
+   (`results/exploratory/labels_independence.md`).
 
 ## What each hand-labelled surface means
 
